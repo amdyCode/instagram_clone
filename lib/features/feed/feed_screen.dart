@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:instagram_clone/core/data/mock_data.dart';
 
 import '../../core/widgets/common/instagram_logo.dart';
 import '../../core/widgets/feed/post_card.dart';
@@ -51,7 +52,7 @@ class FeedScreen extends ConsumerWidget {
                     const SizedBox(width: 4),
                   ],
                 ),
-                SliverToBoxAdapter(child: StoryTray(stories: const [])),
+                SliverToBoxAdapter(child: StoryTray(stories: mockStories)),
                 const SliverToBoxAdapter(child: SizedBox(height: 4)),
                 if (feedState.isLoading && posts.isEmpty)
                   const SliverFillRemaining(

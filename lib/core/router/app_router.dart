@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../models/profile.dart';
+import '../models/story.dart';
 import '../../features/auth/login_screen.dart';
 import '../../features/auth/register_screen.dart';
 import '../../features/auth/splash_screen.dart';
@@ -57,7 +58,9 @@ GoRouter buildRouter({String initialLocation = '/splash'}) => GoRouter(
       path: '/story/:index',
       builder: (_, state) {
         final idx = int.tryParse(state.pathParameters['index'] ?? '0') ?? 0;
-        return StoryScreen(initialIndex: idx);
+        final stories =
+            state.extra is List<Story> ? state.extra as List<Story> : null;
+        return StoryScreen(initialIndex: idx, stories: stories);
       },
     ),
     StatefulShellRoute.indexedStack(

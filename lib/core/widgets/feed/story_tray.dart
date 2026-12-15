@@ -26,7 +26,7 @@ class StoryTray extends StatelessWidget {
             ? const _YourStory()
             : _StoryItem(
                 story: stories[i - 1],
-                onTap: () => context.push('/story/${i - 1}'),
+                onTap: () => context.push('/story/${i - 1}', extra: stories),
               ),
       ),
     );

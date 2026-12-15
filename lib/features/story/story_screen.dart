@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/data/mock_data.dart';
 import '../../core/models/story.dart';
 import '../../core/widgets/story/story_bottom_bar.dart';
 import '../../core/widgets/story/story_header.dart';
@@ -37,7 +38,7 @@ class _StoryScreenState extends State<StoryScreen>
   @override
   void initState() {
     super.initState();
-    _stories = widget.stories ?? const [];
+    _stories = widget.stories ?? mockStories;
     _currentUserIndex = _stories.isEmpty
         ? 0
         : widget.initialIndex.clamp(0, _stories.length - 1);
